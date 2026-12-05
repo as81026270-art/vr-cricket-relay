@@ -179,7 +179,12 @@ $('join').onclick = () => {
   connect();
 };
 if (!window.isSecureContext) $('secure').hidden = false;
-connect();
+if (room) {
+  connect();
+} else {
+  setPill('Type the room code shown in the game', '');
+  $('roomBox').hidden = false;
+}
 </script>
 </body>
 </html>
